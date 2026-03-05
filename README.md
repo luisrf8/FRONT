@@ -1,97 +1,93 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FRONT - Tienda móvil (React Native CLI)
 
-# Getting Started
+Aplicación de tienda móvil con flujo directo de compra:
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- Inicio (4 productos)
+- Detalle del producto
+- Checkout con cupón `DESCUENTO5`
+- Registro
+- Login
+- Pedido confirmado
 
-## Step 1: Start Metro
+## Estructura del proyecto
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+```
+FRONT/
+	src/
+		components/
+		screens/
+		navigation/
+		services/
+		context/
+```
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Requisitos
 
-```sh
-# Using npm
+- Node.js compatible con React Native 0.84+
+- Android Studio (SDK + emulador) para Android
+- Xcode + CocoaPods para iOS (macOS)
+
+## Instalación
+
+```bash
+npm install
+```
+
+## Ejecución
+
+1. Iniciar Metro:
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+2. Ejecutar app:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Android:
 
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+iOS:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+> iOS solo funciona en macOS (requiere Xcode). En Windows no es posible ejecutar `npm run ios`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Variables de entorno necesarias
 
-## Step 3: Modify your app
+- No hay variables obligatorias para correr en modo mock local.
+- Si quieres conectar backend real, define `API_BASE_URL` en `src/services/api.ts`.
 
-Now that you have successfully run the app, let's make changes!
+## Troubleshooting
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- Error Metro `The argument 'format' must be one of ... Received ['bold', 'inverse']`:
+	- Suele ser incompatibilidad de Node con React Native 0.84.
+	- Usa Node `>=20.19.4` (recomendado Node 22 LTS).
+	- Mientras tanto, arranca Metro con `npm start` (ya usa `--no-interactive`) o `npm run start:reset`.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Error `xcodebuild no se reconoce` en Windows:
+	- Es esperado. `run-ios` requiere macOS + Xcode.
+	- En Windows usa `npm run android`.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Dependencias utilizadas
 
-## Congratulations! :tada:
+- `react-native`
+- `@react-navigation/native`
+- `@react-navigation/native-stack`
+- `react-native-gesture-handler`
+- `react-native-screens`
+- `react-native-safe-area-context`
+- `@react-native-async-storage/async-storage`
+- `axios`
 
-You've successfully run and modified your React Native App. :partying_face:
+## Notas funcionales
 
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- La autenticación se persiste con token en `AsyncStorage`.
+- El cupón `DESCUENTO5` aplica descuento fijo de 5.
+- El pedido se crea de forma simulada si no hay backend conectado.
